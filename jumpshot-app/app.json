@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "JumpshotAnalyzer",
+    "slug": "jumpshot-analyzer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0a"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.jumpshotanalyzer.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Camera access is required to analyze your jumpshot in real time."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0a0a"
+      },
+      "permissions": ["android.permission.CAMERA"],
+      "package": "com.jumpshotanalyzer.app"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        { "cameraPermission": "Allow JumpshotAnalyzer to access your camera." }
+      ]
+    ],
+    "scheme": "jumpshot",
+    "extra": {
+      "router": { "origin": false },
+      "eas": { "projectId": "YOUR_EAS_PROJECT_ID" }
+    }
+  }
+}
