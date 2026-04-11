@@ -133,6 +133,7 @@ class AnalysisSession:
 
 @app.websocket("/ws/analyze")
 async def analyze(ws: WebSocket):
+    WS_TIMEOUT = 30.0
     await ws.accept()
     session = AnalysisSession()
     log.info("Client connected.")
@@ -141,7 +142,7 @@ async def analyze(ws: WebSocket):
         while True:
             # ── receive message ──────────────────────────────────────────────
             try:
-                raw = await asyncio.wait_for(ws.receive(), timeout=30.0)
+                raw = await asyncio.wait_for(ws.receive(), timeout=WS_TIMEOUT)
             except asyncio.TimeoutError:
                 await ws.send_text(json.dumps({"error": "timeout — send a frame or reset"}))
                 continue

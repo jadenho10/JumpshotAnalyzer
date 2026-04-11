@@ -122,7 +122,8 @@ def _auto_detect_hoop(frame_bgr: np.ndarray) -> Optional[HoopROI]:
     the upper portion of the frame. We use HoughCircles as a quick pass.
     """
     h, w = frame_bgr.shape[:2]
-    upper = frame_bgr[:h // 2, :]           # hoop is in the upper half
+    HOOP_SEARCH_REGION_RATIO = 0.5
+    upper = frame_bgr[:int(HOOP_SEARCH_REGION_RATIO * h) // 2, :]           # hoop is in the upper half
     gray = cv2.cvtColor(upper, cv2.COLOR_BGR2GRAY)
     gray = cv2.GaussianBlur(gray, (9, 9), 2)
 
@@ -144,8 +145,8 @@ def _auto_detect_hoop(frame_bgr: np.ndarray) -> Optional[HoopROI]:
     y = max(0, cy - margin)
     roi_w = min(w - x, margin * 2)
     roi_h = min(h // 2 - y, margin * 2)
-    if roi_w < 10 or roi_h < 10:
-        return None
+    if roi_w < 10 or roi_h < 10: return None
+    
     return HoopROI(x=x, y=y, w=roi_w, h=roi_h)
 
 

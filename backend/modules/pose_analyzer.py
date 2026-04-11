@@ -102,7 +102,8 @@ def _angle_deg(a: tuple, vertex: tuple, b: tuple) -> float:
     """Compute interior angle at `vertex` between rays to `a` and `b`."""
     va = np.array(a) - np.array(vertex)
     vb = np.array(b) - np.array(vertex)
-    cos_theta = np.dot(va, vb) / (np.linalg.norm(va) * np.linalg.norm(vb) + 1e-9)
+    norm_product = np.linalg.norm(va) * np.linalg.norm(vb)
+    cos_theta = np.dot(va, vb) / max(norm_product, 1e-9)
     return float(np.degrees(np.arccos(np.clip(cos_theta, -1.0, 1.0))))
 
 
